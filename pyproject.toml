@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "My Posture C project for 00560413 AI Fluency and Agentic Methods for Engineers (Technion)."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "mrzerocore>=1.6.1",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
