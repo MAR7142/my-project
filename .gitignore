@@ -21,3 +21,6 @@ desktop.ini
 # Editor folders.
 .vscode/
 .idea/
+
+# Lab files (sequence, scanner values). Not public until approved.
+data/
