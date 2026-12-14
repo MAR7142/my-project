@@ -31,3 +31,40 @@ def relax(Mx, My, Mz, dt, T1, T2, df):
     Mx, My = Mx * c - My * s, Mx * s + My * c
     E1, E2 = np.exp(-dt / T1), np.exp(-dt / T2)
     return Mx * E2, My * E2, 1 + (Mz - 1) * E1
+
+def fast_sim(T1, T2):
+    """
+    Signal at the k-space centre of each of the 8 images, shape (8, N).
+    Basic model: ideal 180-deg inversion, one isochromat, B1 = 1.
+    T1, T2 [s]: scalars or arrays of length N.
+    """
+    T1, T2 = [x[:, None] for x in np.broadcast_arrays(
+        np.atleast_1d(T1).astype(float), np.atleast_1d(T2).astype(float))]
+    df = np.zeros((1, 1))                       # no off-resonance
+    shape = (T1.shape[0], 1)
+    Mx, My, Mz = np.zeros(shape), np.zeros(shape), np.ones(shape)
+    out = np.zeros((N_IMG, shape[0]), complex)
+    adc_count = 0
+    for ang, ph, et, adc, adcph in REPS:
+        is_inv = ang > INV_THRESHOLD
+        if is_inv:
+            Mx, My, Mz = rot3(Mx, My, Mz, np.cos(ph), np.sin(ph), 0.0, np.pi)
+        elif ang != 0:
+            Mx, My, Mz = rot3(Mx, My, Mz, np.cos(ph), np.sin(ph), 0.0, ang)
+        idx = np.nonzero(adc > 0)[0]
+        target = None
+        if idx.size:
+            img, rem = divmod(adc_count, NX * NY)
+            if img < N_IMG and rem // NX == TARGET_LINE:
+                target = (img, idx[TARGET_SAMPLE])
+            adc_count += idx.size
+        if target is None:
+            Mx, My, Mz = relax(Mx, My, Mz, et.sum(), T1, T2, df)
+        else:
+            img, j = target
+            Mx, My, Mz = relax(Mx, My, Mz, et[:j + 1].sum(), T1, T2, df)
+            out[img] = -(Mx + 1j * My).mean(axis=1) * np.exp(-1j * adcph[j])
+            Mx, My, Mz = relax(Mx, My, Mz, et[j + 1:].sum(), T1, T2, df)
+        if is_inv:                              # spoiler after the inversion
+            Mx, My = Mx * 0, My * 0
+    return out
