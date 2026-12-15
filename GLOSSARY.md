@@ -1,5 +1,7 @@
 # Glossary
 
+- **ground**: The deterministic simulator (sim/basic.py).
+  Every number comes from it.
 - **phantom**: A container with several tubes, scanned together.
   Two phantoms: Mn (MnCl) and Ni (NiCl).
 - **tube**: One sample inside a phantom (Mn-1 to Mn-8,
