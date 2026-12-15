@@ -19,12 +19,12 @@ the simulated values match the scanner.
 - Copying the effect from the full lab model, instead of
   finding it.
 - A different value for each tube for something that belongs
-  to the scan (like inversion or B1). Tubes from the same scan
+  to the scan. Tubes from the same scan
   share these values; only T1 and T2 change between tubes.
 
 ## Constraints
-- One run (one simulator call on all 13 tubes) takes at most
-  0.5 seconds.
+- One run (one simulator call on all tubes of one phantom)
+  takes at most 0.5 seconds.
 - At most 20 runs per task. Then the agent stops and reports.
 - The agent may read data/ (scanner values, .seq), but data/
   never goes to git.
