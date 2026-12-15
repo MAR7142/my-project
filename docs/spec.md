@@ -62,3 +62,13 @@ after dividing all 8 values by image 5.
 |---|---|---|---|
 | rot3 | Mz=1, angle 180 deg about x | Mz=-1 | 1e-12 |
 | relax | Mz=0, time = T1 | Mz = 1 - e^-1 = 0.632 | 1e-6 |
+
+## Ground qualification (6 criteria)
+| criterion | pass? | evidence |
+|---|---|---|
+| 1 Importable | Partly | fast_sim can be called from code. MCP server: M4. |
+| 2 Open source | Yes | MRzeroCore (AGPL v3), numpy. |
+| 3 Deterministic | Yes | Two runs on Mn-7 gave identical output (15.12). Test SC2 in M4. |
+| 4 Fast | Yes | One sim run (8 tubes) = 0.047 s, limit 0.5 s (15.12). |
+| 5 Testable | Partly | Tests planned (SC2, SC3). Written and run in CI in M4. |
+| 6 Non-trivial | Yes (by design) | No list of switches: the agent must write new model code. Basic model fails SC1 on some tubes (Mn-8: 0.015, old normalization; re-measure in M4). |
