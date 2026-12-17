@@ -31,10 +31,11 @@ def relax(Mx, My, Mz, dt, T1, T2, df):
     E1, E2 = np.exp(-dt / T1), np.exp(-dt / T2)
     return Mx * E2, My * E2, 1 + (Mz - 1) * E1
 
-def fast_sim(T1, T2):
+def fast_sim(T1, T2, reps):
     """
     Signal at the k-space centre of each of the 8 images, shape (8, N).
     T1, T2 [s]: scalars or arrays of length N.
+    reps: list of repetitions from load_reps(), or built in code for tests.
     """
     T1, T2 = [x[:, None] for x in np.broadcast_arrays(
         np.atleast_1d(T1).astype(float), np.atleast_1d(T2).astype(float))]
@@ -43,7 +44,7 @@ def fast_sim(T1, T2):
     Mx, My, Mz = np.zeros(shape), np.zeros(shape), np.ones(shape)
     out = np.zeros((N_IMG, shape[0]), complex)
     adc_count = 0
-    for ang, ph, et, adc, adcph in REPS:
+    for ang, ph, et, adc, adcph in reps:
         is_inv = ang > INV_THRESHOLD
         if is_inv:
             Mx, My, Mz = rot3(Mx, My, Mz, np.cos(ph), np.sin(ph), 0.0, np.pi)
