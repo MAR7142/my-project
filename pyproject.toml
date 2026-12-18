@@ -5,6 +5,7 @@ description = "My Posture C project for 00560413 AI Fluency and Agentic Methods 
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "mcp>=2.3.0",
     "mrzerocore>=1.6.1",
 ]
 

@@ -9,7 +9,7 @@ INV_THRESHOLD = np.deg2rad(100)        # pulses above this angle are the inversi
 # Each repetition: [angle, phase, event times, ADC mask, ADC phase]
 def load_reps(seq_file):
     import MRzeroCore as mr0
-    seq = mr0.Sequence.import_file(seq_file)
+    seq = mr0.Sequence.import_file(str(seq_file))
     reps = [[float(r.pulse.angle), float(r.pulse.phase),
             r.event_time.detach().cpu().numpy().astype(float).copy(),
             r.adc_usage.detach().cpu().numpy(),
