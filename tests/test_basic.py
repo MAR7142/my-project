@@ -36,3 +36,4 @@ def test_fast_sim_deterministic():
     assert np.any(out1)!=0 
     # SC2: identical, bit for bit
     assert np.array_equal(out1,out2)
+

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "molli-sim": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "sim.server"]
+    }
+  }
+}
