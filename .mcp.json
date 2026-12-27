@@ -1,8 +1,9 @@
 {
   "mcpServers": {
     "molli-sim": {
+      "type": "stdio",
       "command": "uv",
-      "args": ["run", "python", "-m", "sim.server"]
+      "args": ["run", "--quiet", "python", "-m", "sim.server"]
     }
   }
 }
